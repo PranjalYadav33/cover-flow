@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { CoverFlow } from './components/CoverFlow';
-import { SearchBar } from './components/SearchBar';
 import { Player } from './components/Player';
 import { Song } from './types/Song';
 import { localAlbumService } from './services/localAlbumService';
@@ -142,11 +141,6 @@ export default function App() {
           <div className="text-xs text-gray-400">100%</div>
         </div>
 
-      </div>
-
-      {/* Search Bar */}
-      <div className="relative p-4" style={{ zIndex: 450 }}>
-        <SearchBar onSearch={handleSearch} />
       </div>
 
       {/* Main Content */}

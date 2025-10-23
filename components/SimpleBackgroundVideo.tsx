@@ -51,7 +51,7 @@ export function SimpleBackgroundVideo({ youtubeId, isPlaying }: SimpleBackground
       {!hasError ? (
         <iframe
           key={`simple-video-${youtubeId}-${retryCount}`}
-          src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&modestbranding=1&loop=1&playlist=${youtubeId}&iv_load_policy=3&fs=0&cc_load_policy=0&playsinline=1&disablekb=1&start=0&enablejsapi=1`}
+          src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&modestbranding=1&loop=1&playlist=${youtubeId}&iv_load_policy=3&fs=0&cc_load_policy=0&playsinline=1&disablekb=1&start=0&enablejsapi=1&vq=small`}
           title="Background Video"
           frameBorder="0"
           allow="autoplay; encrypted-media"
@@ -61,15 +61,16 @@ export function SimpleBackgroundVideo({ youtubeId, isPlaying }: SimpleBackground
             position: 'absolute',
             top: '50%',
             left: '50%',
-            width: '200vw',
-            height: '200vh',
-            transform: 'translate(-50%, -50%)',
+            width: '150vw',
+            height: '150vh',
+            transform: 'translate(-50%, -50%) scale(1.2)',
             border: 'none',
             outline: 'none',
             pointerEvents: 'none',
-            filter: 'blur(20px) brightness(0.5) contrast(1.2)',
-            opacity: isLoading ? 0.3 : 0.7,
-            transition: 'opacity 1s ease-in-out'
+            filter: 'blur(50px) brightness(0.3) contrast(1.1) saturate(0.8)',
+            opacity: isLoading ? 0.2 : 0.4,
+            transition: 'opacity 1s ease-in-out',
+            willChange: 'transform'
           }}
         />
       ) : (

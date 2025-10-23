@@ -203,30 +203,30 @@ export function CoverFlow({
     }
   };
 
-  const getTransform = (index: number) => {
+    const getTransform = (index: number) => {
     const baseOffset = index - currentIndex;
     const offset = baseOffset + (isDragging ? dragOffset / 100 : 0);
     
-    // Enhanced Apple CoverFlow algorithm - wider spacing for better clickability and more visible albums
-    const SPACING = isMobile ? 120 : 160; // Increased spacing for better click targets and more visible cards
+    // Enhanced Apple CoverFlow algorithm - optimized for 100% zoom
+    const SPACING = isMobile ? 110 : 145; // Reduced spacing for better fit at 100% zoom
     const ROTATION = 55; // Slightly reduced rotation for better visibility
     
     if (Math.abs(offset) < 0.1) {
-      // Center card - prominent focal point
-      return `translateX(0px) translateZ(300px) rotateY(0deg) scale(1.3)`;
+      // Center card - prominent focal point (reduced scale for 100% zoom)
+      return `translateX(0px) translateZ(280px) rotateY(0deg) scale(1.2)`;
     } else if (offset < 0) {
       // Cards to the left (previous) - properly spaced with good visibility
       const distance = Math.abs(offset);
       const x = -SPACING * distance;
-      const z = -80 * distance; // Better depth separation for distinct positioning
-      const scale = Math.max(0.8, 1.15 - (distance * 0.04)); // Good size progression with better minimum
+      const z = -75 * distance; // Better depth separation for distinct positioning
+      const scale = Math.max(0.75, 1.1 - (distance * 0.04)); // Good size progression with better minimum
       return `translateX(${x}px) translateZ(${z}px) rotateY(${ROTATION}deg) scale(${scale})`;
     } else {
       // Cards to the right (next) - properly spaced with good visibility
       const distance = Math.abs(offset);
       const x = SPACING * distance;
-      const z = -80 * distance; // Better depth separation for distinct positioning
-      const scale = Math.max(0.8, 1.15 - (distance * 0.04)); // Good size progression with better minimum
+      const z = -75 * distance; // Better depth separation for distinct positioning
+      const scale = Math.max(0.75, 1.1 - (distance * 0.04)); // Good size progression with better minimum
       return `translateX(${x}px) translateZ(${z}px) rotateY(-${ROTATION}deg) scale(${scale})`;
     }
   };

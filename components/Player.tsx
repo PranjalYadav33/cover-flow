@@ -86,9 +86,13 @@ export function Player({ youtubeId, onPlayingChange, shouldAutoPlay = false }: P
           onStateChange: (event: any) => {
             const YT = (window as any).YT;
             const newIsPlaying = event.data === YT.PlayerState.PLAYING;
-            console.log('Player state changed:', event.data, 'Playing:', newIsPlaying);
-            setIsPlaying(newIsPlaying);
-            onPlayingChangeRef.current?.(newIsPlaying);
+            const isPaused = event.data === YT.PlayerState.PAUSED;
+            console.log('Player state changed:', event.data, 'Playing:', newIsPlaying, 'Paused:', isPaused);
+            
+            if (newIsPlaying || isPaused) {
+              setIsPlaying(newIsPlaying);
+              onPlayingChangeRef.current?.(newIsPlaying);
+            }
           },
           onError: (event: any) => {
             console.error('YouTube player error:', event.data);
@@ -185,19 +189,25 @@ export function Player({ youtubeId, onPlayingChange, shouldAutoPlay = false }: P
       return;
     }
 
-    if (!isReady || !playerRef.current) {
-      console.log('Player not ready yet');
+    // Wait for player to be ready before allowing control
+    if (!playerRef.current) {
+      console.log('Player not available yet');
       return;
     }
 
+    // Allow play/pause even if isReady is false (might just be loading)
     try {
       if (isPlaying) {
+        console.log('Pausing video');
         if (typeof playerRef.current.pauseVideo === 'function') {
           playerRef.current.pauseVideo();
+          // Let onStateChange handle the state update
         }
       } else {
+        console.log('Playing video');
         if (typeof playerRef.current.playVideo === 'function') {
           playerRef.current.playVideo();
+          // Let onStateChange handle the state update
         }
       }
     } catch (error) {
@@ -214,9 +224,9 @@ export function Player({ youtubeId, onPlayingChange, shouldAutoPlay = false }: P
       <SimpleBackgroundVideo youtubeId={youtubeId} isPlaying={isPlaying} />
 
       {/* iOS-style Music Controls */}
-      <div className="flex flex-col items-center gap-1.5 relative" style={{ zIndex: 100 }}>
+      <div className="flex flex-col items-center gap-2 relative" style={{ zIndex: 100 }}>
         {/* Main Controls Row */}
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-6">
           {/* Previous Button */}
           <button
             className="group relative flex items-center justify-center w-10 h-10 

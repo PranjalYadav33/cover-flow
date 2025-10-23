@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CoverFlow } from './components/CoverFlow';
+import { SearchBar } from './components/SearchBar';
 import { Player } from './components/Player';
 import { Song } from './types/Song';
 import { localAlbumService } from './services/localAlbumService';
@@ -143,8 +144,13 @@ export default function App() {
 
       </div>
 
+      {/* Search Bar */}
+      <div className="relative p-4" style={{ zIndex: 450 }}>
+        <SearchBar onSearch={handleSearch} />
+      </div>
+
       {/* Main Content */}
-      <div className="relative flex-1 flex flex-col items-center px-4 md:px-8" style={{ zIndex: 200, paddingTop: '1vh', paddingBottom: '1vh', minHeight: 0 }}>
+      <div className="relative flex-1 flex flex-col items-center px-4 md:px-8" style={{ zIndex: 200, paddingTop: '2vh', paddingBottom: '2vh', minHeight: 0 }}>
         {loading ? (
           <div className="flex flex-col items-center justify-center gap-4">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-400"></div>
@@ -171,8 +177,8 @@ export default function App() {
             </button>
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center w-full h-full" style={{ maxHeight: '90vh' }}>
-            <div style={{ flex: '0 1 auto', minHeight: 0, transform: 'translateY(-3vh)' }}>
+          <div className="flex flex-col items-center w-full" style={{ maxHeight: '85vh' }}>
+            <div style={{ flex: '0 1 auto', minHeight: 0 }}>
               <CoverFlow 
                 songs={songs} 
                 onSongSelect={handleSongSelect}
@@ -184,17 +190,17 @@ export default function App() {
             </div>
             
             {selectedSong && (
-              <div className="mt-1 text-center relative w-full" style={{ zIndex: 250, flex: '0 0 auto', transform: 'translateY(-3vh)' }}>
+              <div className="mt-2 text-center relative w-full" style={{ zIndex: 250, flex: '0 0 auto' }}>
                 {/* Always visible song info with enhanced contrast when playing */}
-                <div className="bg-transparent">
-                  <h2 className="text-base font-light mb-0.5 text-white drop-shadow-lg">
+                <div className="bg-transparent py-1">
+                  <h2 className="text-base font-light mb-1 text-white drop-shadow-lg">
                     {selectedSong.title}
                   </h2>
                   <p className="text-xs mb-0 font-light text-gray-300 drop-shadow-md">
                     {selectedSong.artist}
                   </p>
                   {selectedSong.albumName && (
-                    <p className="text-xs mb-0.5 font-light text-gray-400 drop-shadow-md">
+                    <p className="text-xs mb-1 font-light text-gray-400 drop-shadow-md">
                       {selectedSong.albumName} {selectedSong.year && `(${selectedSong.year})`}
                     </p>
                   )}

@@ -24,7 +24,7 @@ A beautiful music player with an iPad-style cover flow interface, featuring YouT
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/YOUR_USERNAME/music-coverflow.git
+git clone https://github.com/PranjalYadav33/music-coverflow.git
 cd music-coverflow
 ```
 
@@ -153,4 +153,4 @@ Contributions, issues, and feature requests are welcome!
 
 ---
 
-Made with ❤️ by [Your Name]
+Made with ❤️ by Pranjal
